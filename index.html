@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alma Líder Mentoria — Liderança Consciente, Resultado Sustentável</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  :root{
+    --primary: #0B3D91;
+    --secondary: #2AB7A9;
+    --neutral-light: #F7F7F7;
+    --neutral-dark: #333333;
+    --gold: #B68A2E;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Poppins', sans-serif;
+    color: var(--neutral-dark);
+    background: var(--neutral-light);
+    line-height:1.6;
+  }
+  .wrap{ max-width:920px; margin:0 auto; padding:0 28px; }
+  h1,h2,h3{ font-family:'Playfair Display', serif; color:var(--primary); }
+  a{ color:inherit; }
+
+  /* NAV */
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:26px 28px; max-width:920px; margin:0 auto; }
+  .logo{ font-family:'Playfair Display', serif; font-style:italic; font-weight:600; font-size:22px; color:var(--primary); }
+  .logo b{ font-family:'Poppins'; font-style:normal; font-weight:700; color:var(--gold); }
+  .btn{
+    display:inline-block; text-decoration:none; font-family:'Poppins'; font-weight:600; font-size:15px;
+    padding:14px 30px; border-radius:40px; background:var(--primary); color:#fff; text-align:center;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 10px 24px rgba(11,61,145,0.25); }
+  .btn.gold{ background:var(--gold); }
+  .btn.small{ padding:10px 22px; font-size:13px; }
+
+  /* HERO */
+  header.hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(11,61,145,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 30%, rgba(42,183,169,0.12) 0%, transparent 55%),
+      var(--neutral-light);
+    padding:70px 0 90px;
+    text-align:center;
+  }
+  .eyebrow{
+    font-weight:600; letter-spacing:0.35em; font-size:13px; color:var(--gold);
+    text-transform:uppercase; margin-bottom:26px;
+  }
+  header.hero h1{ font-style:italic; font-weight:600; font-size:44px; line-height:1.3; max-width:14ch; margin:0 auto 22px; }
+  header.hero h1 .hl{ color:var(--gold); font-style:normal; font-family:'Poppins'; font-weight:700; }
+  .lede{ font-size:18px; max-width:46ch; margin:0 auto 34px; color:var(--neutral-dark); }
+  .credential{ font-size:14px; font-weight:600; color:var(--primary); margin-top:30px; letter-spacing:0.03em; }
+
+  section{ padding:70px 0; }
+  .section-title{ text-align:center; font-size:32px; font-style:italic; font-weight:600; margin-bottom:14px; }
+  .section-sub{ text-align:center; color:#555; max-width:50ch; margin:0 auto 48px; font-size:16px; }
+  .divider{ width:60px; height:2px; background:linear-gradient(to right, transparent, var(--gold), transparent); margin:0 auto 30px; }
+
+  /* DORES */
+  .dores{ background:#fff; }
+  .dor-list{ list-style:none; max-width:640px; margin:0 auto; }
+  .dor-list li{
+    display:flex; gap:16px; align-items:flex-start; padding:16px 0; border-bottom:1px solid #eee; font-size:17px;
+  }
+  .dor-list li:last-child{ border-bottom:none; }
+  .dor-list .mark{ color:var(--gold); font-family:'Playfair Display'; font-style:italic; font-weight:600; font-size:22px; }
+
+  .transicao{ text-align:center; max-width:52ch; margin:56px auto 0; font-style:italic; font-family:'Playfair Display'; font-size:21px; color:var(--primary); }
+
+  /* JORNADA */
+  .jornada{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; max-width:900px; margin:0 auto; }
+  .fase{ background:#fff; border:1px solid #eee; border-radius:16px; padding:28px 20px; text-align:center; position:relative; }
+  .fase .n{ font-family:'Playfair Display'; font-style:italic; color:var(--gold); font-size:28px; margin-bottom:10px; }
+  .fase h4{ font-family:'Poppins'; font-weight:600; font-size:16px; color:var(--primary); margin-bottom:10px; }
+  .fase p{ font-size:14px; color:#555; }
+
+  /* ENTREGAVEIS */
+  .entregaveis{ background:#fff; }
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:760px; margin:0 auto; }
+  .item{ display:flex; gap:14px; align-items:flex-start; font-size:16px; }
+  .item .dot{ width:8px; height:8px; border-radius:50%; background:var(--secondary); margin-top:9px; flex:none; }
+
+  /* FORMATOS */
+  .formatos-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; max-width:920px; margin:0 auto; }
+  .formato-card{
+    background:#fff; border-radius:20px; padding:36px 26px; text-align:center; border:1px solid #eee;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .formato-card h3{ font-size:22px; margin-bottom:12px; }
+  .formato-card .tag{ font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:16px; }
+  .formato-card p{ font-size:14px; color:#555; margin-bottom:24px; flex:1; }
+
+  /* SOBRE */
+  .sobre{ display:flex; align-items:center; gap:56px; }
+  .sobre .mark-visual{
+    flex:none; width:220px; height:220px; border-radius:50%; border:2px solid var(--gold); opacity:0.9;
+    display:flex; align-items:center; justify-content:center; font-family:'Playfair Display'; font-style:italic; font-weight:600; font-size:32px; color:var(--primary);
+    background: radial-gradient(circle at 50% 40%, rgba(42,183,169,0.10), transparent 60%);
+  }
+  .sobre-text h2{ text-align:left; margin-bottom:18px; }
+  .sobre-text p{ font-size:16px; margin-bottom:16px; color:#444; }
+
+  /* FAQ */
+  .faq{ background:#fff; }
+  details{ max-width:700px; margin:0 auto 14px; border:1px solid #eee; border-radius:12px; padding:20px 24px; }
+  summary{ cursor:pointer; font-weight:600; color:var(--primary); list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:"+"; font-size:22px; color:var(--gold); }
+  details[open] summary::after{ content:"–"; }
+  details p{ margin-top:14px; color:#555; font-size:15px; }
+
+  /* CTA FINAL */
+  .cta-final{
+    text-align:center; background:linear-gradient(135deg, var(--primary), #123b7a);
+    color:#fff; border-radius:28px; max-width:900px; margin:0 auto; padding:60px 40px;
+  }
+  .cta-final h2{ color:#fff; margin-bottom:16px; }
+  .cta-final p{ opacity:0.85; max-width:44ch; margin:0 auto 30px; }
+  .cta-final .btn{ background:var(--gold); }
+
+  footer{ text-align:center; padding:40px 0; font-size:13px; letter-spacing:0.2em; text-transform:uppercase; color:#999; }
+
+  @media (max-width: 760px){
+    header.hero h1{ font-size:32px; }
+    .jornada{ grid-template-columns:1fr 1fr; }
+    .formatos-grid{ grid-template-columns:1fr; }
+    .grid-2{ grid-template-columns:1fr; }
+    .sobre{ flex-direction:column; text-align:center; }
+    .sobre-text h2{ text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>alma</span><b>LÍDER</b></div>
+  <a class="btn small" href="https://wa.me/5515998221812?text=Ol%C3%A1%21%20Vim%20do%20Instagram%20e%20quero%20saber%20mais%20sobre%20a%20mentoria." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Mentoria Executiva em Liderança Consciente</div>
+    <h1>Lidere com resultado.<br>Sem <span class="hl">adoecer</span> no caminho.</h1>
+    <p class="lede">Mentoria para gestores, diretores e donos de negócio que querem performance real — sem abrir mão da própria saúde mental, nem da do time.</p>
+    <a class="btn" href="https://wa.me/5515998221812?text=Ol%C3%A1%21%20Vim%20do%20Instagram%20e%20quero%20saber%20mais%20sobre%20a%20mentoria." target="_blank" rel="noopener">Falar com a mentoria no WhatsApp</a>
+    <div class="credential">+13 anos liderando times de alta performance</div>
+  </div>
+</header>
+
+<section class="dores">
+  <div class="wrap">
+    <h2 class="section-title">Isso é com você?</h2>
+    <p class="section-sub">Talvez você reconheça alguns desses sinais no seu dia a dia:</p>
+    <ul class="dor-list">
+      <li><span class="mark">—</span> A sensação de que, se você não fizer, não sai.</li>
+      <li><span class="mark">—</span> Dificuldade real para delegar sem culpa.</li>
+      <li><span class="mark">—</span> Retrabalho constante e comunicação que vira ruído.</li>
+      <li><span class="mark">—</span> Pouco reconhecimento e baixo engajamento do time.</li>
+      <li><span class="mark">—</span> Falta de critérios claros para promoção e carreira.</li>
+      <li><span class="mark">—</span> Medo do burnout — seu e da equipe.</li>
+    </ul>
+    <p class="transicao">Nada disso se resolve com mais uma dica de produtividade. Se resolve com método, rituais de liderança e acompanhamento real.</p>
+  </div>
+</section>
+
+<section class="metodo">
+  <div class="wrap">
+    <h2 class="section-title">Sua liderança tem fases.</h2>
+    <p class="section-sub">A mentoria acompanha cada uma delas — as competências que sua liderança exige mudam a cada fase.</p>
+    <div class="jornada">
+      <div class="fase"><div class="n">01</div><h4>Sobrevivência</h4><p>"Não sei liderar."</p></div>
+      <div class="fase"><div class="n">02</div><h4>Performance</h4><p>"Quero entregar resultado."</p></div>
+      <div class="fase"><div class="n">03</div><h4>Influência</h4><p>"Quero que o time performe sem depender de mim."</p></div>
+      <div class="fase"><div class="n">04</div><h4>Legado</h4><p>"Quero formar outros líderes."</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="entregaveis">
+  <div class="wrap">
+    <h2 class="section-title">O que você recebe</h2>
+    <div class="divider"></div>
+    <div class="grid-2">
+      <div class="item"><span class="dot"></span><span>Diagnóstico inicial de liderança e time</span></div>
+      <div class="item"><span class="dot"></span><span>Rituais práticos: 1:1, feedback, PDI</span></div>
+      <div class="item"><span class="dot"></span><span>Playbooks e templates prontos</span></div>
+      <div class="item"><span class="dot"></span><span>Critérios claros de promoção e carreira</span></div>
+      <div class="item"><span class="dot"></span><span>Acompanhamento quinzenal</span></div>
+      <div class="item"><span class="dot"></span><span>Painel de indicadores de evolução</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="formatos">
+  <div class="wrap">
+    <h2 class="section-title">Formatos de mentoria</h2>
+    <p class="section-sub">O formato certo depende da fase da sua liderança.</p>
+    <div class="formatos-grid">
+      <div class="formato-card">
+        <div class="tag">Sobrevivência · Performance</div>
+        <h3>Individual</h3>
+        <p>Acompanhamento 1:1, diagnóstico próprio e plano de 30 dias com rituais essenciais.</p>
+        <a class="btn small" href="https://wa.me/5515998221812?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Mentoria%20Individual." target="_blank" rel="noopener">Saber mais</a>
+      </div>
+      <div class="formato-card">
+        <div class="tag">Performance · Influência</div>
+        <h3>Em Grupo</h3>
+        <p>Troca entre pares, playbooks compartilhados e métricas de evolução coletiva.</p>
+        <a class="btn small" href="https://wa.me/5515998221812?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20Mentoria%20em%20Grupo." target="_blank" rel="noopener">Saber mais</a>
+      </div>
+      <div class="formato-card">
+        <div class="tag">Influência · Legado</div>
+        <h3>Programas para Empresas</h3>
+        <p>Trilhas de carreira, sucessão e formação de líderes dentro da sua organização.</p>
+        <a class="btn small" href="https://wa.me/5515998221812?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20Programas%20para%20Empresas." target="_blank" rel="noopener">Saber mais</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre">
+  <div class="wrap sobre">
+    <div class="mark-visual">alma<br>LÍDER</div>
+    <div class="sobre-text">
+      <h2>Sobre a mentora</h2>
+      <p>Mais de 13 anos liderando times de alta performance. Não ensino liderança baseada só em teoria — ensino aquilo que vivi, implementei e continuo aplicando.</p>
+      <p>A mentoria une liderança moderna, gestão de pessoas, cultura, performance, inteligência emocional e estratégia — porque resultado sustentável não escolhe entre entregar número e cuidar de gente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 class="section-title">Perguntas frequentes</h2>
+    <div class="divider"></div>
+    <details>
+      <summary>Serve para o meu setor?</summary>
+      <p>Sim. Atendemos gestores, diretores e donos de negócio de qualquer segmento — o que importa é liderar pessoas, não o setor de atuação.</p>
+    </details>
+    <details>
+      <summary>É presencial ou online?</summary>
+      <p>Presencial, híbrido ou remoto, conforme sua realidade e a da sua equipe.</p>
+    </details>
+    <details>
+      <summary>Quanto tempo dura a mentoria?</summary>
+      <p>Depende da fase da sua liderança e do formato escolhido — isso é definido junto com você no diagnóstico inicial.</p>
+    </details>
+    <details>
+      <summary>Como eu começo?</summary>
+      <p>Com um diagnóstico gratuito de 30 minutos pelo WhatsApp, para entender sua fase atual e o melhor caminho.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-final">
+      <h2>Vamos mapear sua próxima fase de liderança?</h2>
+      <p>Um diagnóstico gratuito de 30 minutos para entender onde você está — e o que precisa mudar primeiro.</p>
+      <a class="btn" href="https://wa.me/5515998221812?text=Ol%C3%A1%21%20Quero%20agendar%20meu%20diagn%C3%B3stico%20gratuito%20de%2030%20minutos." target="_blank" rel="noopener">Agendar diagnóstico gratuito</a>
+    </div>
+  </div>
+</section>
+
+<footer>Alma Líder Mentoria</footer>
+
+</body>
+</html>
