@@ -29,19 +29,21 @@ Site: `https://www.almalidermentoria.com.br` · Repositório: `patysn30/almalide
 
 ## 2. Nova estratégia de posicionamento
 
-AlmaLÍDER® deixa de se apresentar como "mentoria de liderança" e passa a se apresentar como **metodologia proprietária de Liderança Consciente** — o **Sistema ALMA®** — com uma jornada estruturada em 6 módulos (Despertar, Conexão, Direção, Comunicação, Desenvolvimento, Sustentabilidade), tese central fixa ("Performance e humanidade não competem") repetida em 3 pontos estratégicos da página (hero, seção de tese, manifesto) para fixação de mensagem. A jornada de 4 fases (Sobrevivência→Legado) do funil comercial foi **removida da página** para não competir com a jornada de 6 módulos — ela continua válida internamente para segmentação de oferta, mas não pertence a este ativo.
+AlmaLÍDER® deixa de se apresentar como "mentoria de liderança" e passa a se apresentar como **metodologia proprietária de Liderança Consciente** — o **Sistema ALMA®** — com uma jornada estruturada em 6 módulos (Despertar, Conexão, Direção, Comunicação, Desenvolvimento, Sustentabilidade), tese central fixa ("Performance e cuidado com as pessoas não competem") repetida em 3 pontos estratégicos da página (hero, seção de tese, manifesto) para fixação de mensagem. A jornada de 4 fases (Sobrevivência→Legado) do funil comercial foi **removida da página** para não competir com a jornada de 6 módulos — ela continua válida internamente para segmentação de oferta, mas não pertence a este ativo.
 
 ---
 
-## 3. Mapa da nova página (15 seções, em ordem)
+## 3. Mapa da nova página (14 seções, em ordem)
 
-1. Hero · 2. Problema (dores) · 3. Nova possibilidade (tese) · 4. O que é a AlmaLÍDER® (Sistema ALMA®) · 5. Jornada em 6 módulos (interativa) · 6. Como a mentoria funciona · 7. O que o líder leva · 8. Para quem é / não é · 9. Diferencial (comparação) · 10. Fundadores · 11. Manifesto · 12. Prova social (placeholder pronto) · 13. FAQ · 14. CTA final + formulário · 15. Rodapé.
+1. Hero · 2. Problema (dores) · 3. Nova possibilidade (tese) · 4. O que é a AlmaLÍDER® (Sistema ALMA®) · 5. Jornada em 6 módulos (interativa) · 6. Como a mentoria funciona · 7. O que o líder leva · 8. Para quem é / não é · 9. Diferencial (comparação) · 10. Manifesto · 11. Prova social (10 depoimentos reais) · 12. FAQ · 13. CTA final + formulário · 14. Rodapé.
+
+**Nota (2026-08-01):** a seção "Fundadores" (item 10 do briefing original) foi implementada e depois **retirada do ar a pedido da fundadora** — decisão de manter anonimato enquanto o negócio ainda está rodando, antes de associar nomes reais publicamente à empresa. Removida de: seção da página, link do menu, schema.org JSON-LD (campo `founder`), rodapé, e identificação do controlador nas páginas de Política de Privacidade/Termos de Uso (agora identificam apenas "AlmaLÍDER® Mentoria", sem nomes pessoais). Ideia guardada para reativar no futuro — o código-fonte desta seção pode ser recuperado do histórico do git quando for a hora.
 
 ---
 
 ## 4. Copy
 
-Toda a copy está implementada diretamente no `index.html` (não há uma cópia separada — o código-fonte **é** o documento final). Segue os princípios de [[feedback-cmo-content-framework]]: sem clichês de coach, sem promessa milagrosa, tom direto/elegante/executivo. Frases-chave usadas: manifesto (texto fornecido, verbatim), tese "Performance e humanidade não competem" (3 aparições), headline principal conforme sugerido no briefing.
+Toda a copy está implementada diretamente no `index.html` (não há uma cópia separada — o código-fonte **é** o documento final). Segue os princípios de [[feedback-cmo-content-framework]]: sem clichês de coach, sem promessa milagrosa, tom direto/elegante/executivo. Frases-chave usadas: manifesto (texto fornecido, verbatim), tese "Performance e cuidado com as pessoas não competem" (3 aparições), headline principal conforme sugerido no briefing.
 
 ---
 
@@ -78,23 +80,23 @@ Página construída e testada (desktop + mobile) em `index.html`. Inclui: HTML s
 
 ## 14. Informações que ainda precisam ser fornecidas
 
-**Resolvido nesta rodada:** e-mail oficial (`almalidermentoria@gmail.com`, preenchido em todas as ~10 ocorrências: JSON-LD, CTA final, rodapé, formulário/JS, política de privacidade, termos de uso), datas de publicação (1 de agosto de 2026), prazo de resposta do formulário (até 2 dias úteis), e toda a política de privacidade/termos reescritos com conteúdo LGPD completo (base legal, prazos de retenção definidos, direitos do titular, identificação do controlador pelos nomes dos fundadores). Ver Seção 14-A abaixo para o racional jurídico.
+**Resolvido:** e-mail oficial (`almalidermentoria@gmail.com`, preenchido em todas as ~10 ocorrências: JSON-LD, CTA final, rodapé, formulário/JS, política de privacidade, termos de uso), datas de publicação (1 de agosto de 2026), prazo de resposta do formulário (até 2 dias úteis), política de privacidade/termos reescritos com conteúdo LGPD completo (base legal, prazos de retenção definidos, direitos do titular). Ver Seção 14-A abaixo para o racional jurídico.
 
-**Também resolvido (2026-08-01):** formulário totalmente conectado. Conta Formspree criada por vocês (`Alma Lider Mentoria`, e-mail verificado), formulário "Contato Landing Page AlmaLIDER" criado com destino `almalidermentoria@gmail.com`, endpoint `https://formspree.io/f/xzdnlewp` colado em `FORM_ENDPOINT` no `index.html`, e **testado de ponta a ponta** — um envio de teste ("Teste de Integração") chegou corretamente no painel da Formspree com todos os campos mapeados. Pode apagar essa linha de teste no painel quando quiser (Submissions → checkbox → excluir).
+**Também resolvido:** formulário totalmente conectado. Conta Formspree criada por vocês (`Alma Lider Mentoria`, e-mail verificado), formulário "Contato Landing Page AlmaLIDER" criado com destino `almalidermentoria@gmail.com`, endpoint `https://formspree.io/f/xzdnlewp` colado em `FORM_ENDPOINT` no `index.html`, e **testado de ponta a ponta**. Dez depoimentos reais de mentorados (coletados via WhatsApp, autorizados para uso de nome e cargo) publicados na Seção 11 — cada um com citação de destaque + história completa expansível.
+
+**Anonimato dos fundadores (2026-08-01):** a pedido da fundadora, removida toda associação pública dos nomes reais (Rodrigo Pacheco / Patrícia Novais) à empresa — seção "Fundadores", `founder` no schema.org, rodapé, e identificação do controlador na Política de Privacidade/Termos agora usam apenas "AlmaLÍDER® Mentoria". Guardado para reativar quando decidirem.
 
 Ainda pendente — são dados que não posso inferir nem inventar:
 
 | Placeholder no código | O que fazer |
 |---|---|
-| `[INSERIR CNPJ, caso a operação venha a ser formalizada como pessoa jurídica]` (rodapé do site + política de privacidade + termos de uso) | Preencher se/quando existir CNPJ. Enquanto isso, a identificação legal do controlador usa os nomes de Rodrigo Pacheco e Patrícia Novais — válido perante a LGPD, que não exige pessoa jurídica para tratar dados. Ver racional sobre formalizar ou não em 14-B. |
-| `[INSERIR: fotos autorais dos fundadores]` (seção Fundadores) | Substituir os monogramas RP/PN por fotos reais, quando disponíveis |
-| `[INSERIR: depoimentos reais]` (Seção 12) | Coletar autorização de mentorados e substituir o placeholder — nenhum depoimento fictício foi criado |
+| `[INSERIR CNPJ, caso a operação venha a ser formalizada como pessoa jurídica]` (rodapé do site + política de privacidade + termos de uso) | Preencher se/quando existir CNPJ. Combinado que vão aguardar a empresa "rodar" antes de abrir — ver framework em 14-B. |
 
 ### 14-A. Racional jurídico (LGPD) — política de privacidade
 
 Decisões tomadas para fechar a política, com a ressalva de que **isto não substitui a validação de um advogado inscrito na OAB** antes da publicação definitiva (deixei essa ressalva também no topo do próprio documento):
 
-- **Identificação do controlador:** como não há CNPJ confirmado, usei os nomes de Rodrigo Pacheco e Patrícia Novais — pessoas físicas podem ser controladoras de dados perante a LGPD, então isso já satisfaz o requisito mínimo do art. 9º, II.
+- **Identificação do controlador:** sem CNPJ e sem nomes pessoais (por pedido de anonimato), a política identifica apenas a marca "AlmaLÍDER® Mentoria" com o e-mail oficial como canal de contato. Isso é uma identificação mais fraca do que nomear pessoa física ou jurídica — é o trade-off aceito em troca do anonimato; revisar com um advogado se isso é suficiente para o volume de dados que o formulário vier a coletar.
 - **Encarregado (DPO):** a LGPD não exige um DPO dedicado para operações deste porte, apenas um canal de contato claro — usei o próprio e-mail oficial para isso.
 - **Prazo de retenção — minha recomendação, já implementada:**
   - **Contatos não convertidos (formulário):** 24 meses após o último contato, depois eliminados/anonimizados automaticamente. Prazo curto o suficiente para respeitar o princípio da necessidade (art. 6º, III) e longo o suficiente para reengajar um lead que ficou "pensando" por alguns meses.
@@ -116,8 +118,8 @@ Isto é societário/fiscal, então cabe a vocês e a um contador fecharem — ma
 
 ## 15. Arquivos de imagem/marca pendentes
 
-- **Logo oficial — resolvido (2026-08-01).** O arquivo já estava salvo em `~/Desktop/Alma Lider/Logo azul.png`; encontrei por busca no disco depois que o usuário reenviou a imagem no chat. Problema identificado: o PNG original tinha o selo circular sobre um fundo quadrado branco, que aparecia como uma caixa branca visível atrás do círculo em qualquer seção não-navy da página. Corrigido removendo o fundo branco e preenchendo com o mesmo tom de azul-marinho do próprio selo (`#0D2747`, via flood-fill a partir das bordas + leve feather nos limites, preservando o texto branco "alma" e o brilho interno intactos — só o fundo conectado à borda foi alterado). Versão corrigida salva em `~/Desktop/Alma Lider/Logo azul (fundo navy).png` (original preservado, sem sobrescrever). Otimizado para web: `assets/logo-almalider.jpg` (700px, ~155KB, contra 1,8MB do PNG original) e `assets/favicon.png` (64×64). Já commitado no código nos 4 pontos de uso (nav, hero, emblema Sistema ALMA, rodapé) e testado visualmente — sem nenhum resquício de branco em nenhuma seção.
-- **Fotos dos fundadores** (Rodrigo Pacheco e Patrícia Novais) — hoje a seção usa monogramas (RP/PN) em vez de fotos reais.
+- **Logo oficial — resolvido (2026-08-01), em duas etapas.** O arquivo já estava salvo em `~/Desktop/Alma Lider/Logo azul.png` (encontrado por busca no disco). Primeira correção: o PNG original tinha o selo sobre fundo quadrado **branco**, visível como caixa branca em qualquer seção não-navy — corrigido preenchendo com navy sólido (`#0D2747`). Segunda correção, a pedido da fundadora: mesmo o fundo navy sólido aparecia como um retângulo visível contra o gradiente do hero. Solução final: fundo **transparente** (flood-fill a partir das bordas, preservando texto branco "alma" e brilho interno intactos) + um brilho dourado radial via CSS (`radial-gradient` + `blur`) atrás do selo no hero, que se funde de forma homogênea com o fundo em vez de depender da cor do arquivo. Asset final: `assets/logo-almalider.png` (700×700, transparente) + `assets/favicon.png`. Versões intermediárias preservadas em `~/Desktop/Alma Lider/` (`Logo azul (fundo navy).png`, `Logo azul (fundo transparente).png`), original nunca sobrescrito.
+- **Fotos dos fundadores** — não serão usadas por enquanto (decisão de manter anonimato até a empresa "rodar" um pouco mais). A seção que as usaria foi removida do site.
 - **`assets/og-image.jpg`** — ideal ter um banner dedicado 1200×630px para compartilhamento em redes sociais; por ora, o próprio selo da marca é usado como imagem de compartilhamento.
 
 ---
@@ -138,7 +140,7 @@ Isto é societário/fiscal, então cabe a vocês e a um contador fecharem — ma
 
 ## 17. Sugestões de teste A/B
 
-1. **Headline:** "Resultados sustentáveis começam pela forma como você lidera." vs. "Performance e humanidade não competem." como H1 direto.
+1. **Headline:** "Resultados sustentáveis começam pela forma como você lidera." vs. "Performance e cuidado com as pessoas não competem." como H1 direto.
 2. **CTA primário:** "Quero conversar sobre minha liderança" vs. "Quero iniciar minha jornada AlmaLÍDER®".
 3. **Ordem de seções:** Jornada em 6 módulos logo após o Hero (método primeiro) vs. posição atual (problema→tese→método).
 4. **Formulário:** campo "principal desafio" como textarea livre (atual) vs. como seleção de chips pré-definidos (mais rápido de preencher, menos qualificado).

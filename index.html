@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlmaLÍDER® Mentoria — Metodologia de Liderança Consciente</title>
-<meta name="description" content="Mentoria executiva com método próprio para líderes que querem gerar performance, desenvolver pessoas e construir uma cultura saudável, sem adoecer no processo. Performance e humanidade não competem.">
+<meta name="description" content="Mentoria executiva com método próprio para líderes que querem gerar performance, desenvolver pessoas e construir uma cultura saudável, sem adoecer no processo. Performance e cuidado com as pessoas não competem.">
 <meta name="keywords" content="mentoria de liderança, liderança consciente, mentoria executiva, desenvolvimento de líderes, gestão de pessoas, liderança e saúde mental, performance sustentável, formação de líderes">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.almalidermentoria.com.br/">
@@ -13,17 +13,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AlmaLÍDER® Mentoria">
 <meta property="og:title" content="AlmaLÍDER® Mentoria — Metodologia de Liderança Consciente">
-<meta property="og:description" content="Performance e humanidade não competem. Mentoria executiva com método próprio para líderes que querem resultado sustentável, desenvolvendo pessoas em vez de sacrificá-las.">
+<meta property="og:description" content="Performance e cuidado com as pessoas não competem. Mentoria executiva com método próprio para líderes que querem resultado sustentável, desenvolvendo pessoas em vez de sacrificá-las.">
 <meta property="og:url" content="https://www.almalidermentoria.com.br/">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="https://www.almalidermentoria.com.br/assets/logo-almalider.jpg">
+<meta property="og:image" content="https://www.almalidermentoria.com.br/assets/logo-almalider.png">
 <!-- Usando o selo oficial como og:image provisório. Ideal: substituir por um banner 1200x630px dedicado quando houver material de campanha. -->
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AlmaLÍDER® Mentoria — Metodologia de Liderança Consciente">
-<meta name="twitter:description" content="Performance e humanidade não competem. Mentoria executiva com método próprio para líderes que querem resultado sustentável.">
-<meta name="twitter:image" content="https://www.almalidermentoria.com.br/assets/logo-almalider.jpg">
+<meta name="twitter:description" content="Performance e cuidado com as pessoas não competem. Mentoria executiva com método próprio para líderes que querem resultado sustentável.">
+<meta name="twitter:image" content="https://www.almalidermentoria.com.br/assets/logo-almalider.png">
 
 <!-- Favicon: usa o selo oficial (assets/favicon.png); mantém o emblema em SVG como reserva caso o arquivo ainda não exista -->
 <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -40,15 +40,11 @@
   "name": "AlmaLÍDER® Mentoria",
   "alternateName": "AlmaLÍDER",
   "url": "https://www.almalidermentoria.com.br/",
-  "logo": "https://www.almalidermentoria.com.br/assets/logo-almalider.jpg",
+  "logo": "https://www.almalidermentoria.com.br/assets/logo-almalider.png",
   "description": "Mentoria executiva e metodologia proprietária de Liderança Consciente para gestores, diretores e donos de negócio.",
   "email": "almalidermentoria@gmail.com",
   "sameAs": [
     "https://www.instagram.com/almalidermentoria"
-  ],
-  "founder": [
-    { "@type": "Person", "name": "Rodrigo Pacheco" },
-    { "@type": "Person", "name": "Patrícia Novais" }
   ]
 }
 </script>
@@ -258,9 +254,17 @@
   .hero .lede{ color:rgba(247,242,232,0.82); font-size:1.12rem; max-width:48ch; margin-bottom:var(--space-m); }
   .hero-ctas{ display:flex; flex-wrap:wrap; gap:var(--space-s); margin-bottom:var(--space-m); }
   .hero-credential{ font-size:.85rem; font-weight:600; letter-spacing:.03em; color:rgba(247,242,232,0.65); }
-  .hero-visual{ display:flex; align-items:center; justify-content:center; }
-  .hero-visual svg{ width:100%; max-width:420px; height:auto; }
-  .hero-seal{ width:100%; max-width:340px; height:auto; filter:drop-shadow(0 25px 60px rgba(214,168,75,0.25)); }
+  .hero-visual{ position:relative; display:flex; align-items:center; justify-content:center; }
+  .hero-visual::before{
+    content:""; position:absolute; inset:-18%; z-index:0; pointer-events:none;
+    background:radial-gradient(circle, rgba(214,168,75,0.38) 0%, rgba(214,168,75,0.16) 38%, rgba(214,168,75,0) 72%);
+    filter:blur(18px);
+  }
+  .hero-visual svg{ width:100%; max-width:420px; height:auto; position:relative; z-index:1; }
+  .hero-seal{
+    width:100%; max-width:340px; height:auto; position:relative; z-index:1;
+    filter:drop-shadow(0 25px 60px rgba(214,168,75,0.25));
+  }
 
   /* ============ DORES ============ */
   .symptom-list{ display:grid; gap:0; max-width:720px; margin:0 auto; }
@@ -354,18 +358,6 @@
   .compare-card.hl h3, .compare-card.hl p{ color:var(--white); }
   .compare-card.hl p{ color:rgba(247,242,232,0.85); }
 
-  /* ============ FUNDADORES ============ */
-  .founders-grid{ display:grid; grid-template-columns:1fr 1fr; gap:var(--space-m); }
-  .founder-card{ background:var(--white); border:1px solid rgba(13,39,71,0.08); border-radius:var(--radius-m); padding:var(--space-m); box-shadow:var(--shadow-card); }
-  .founder-avatar{
-    width:74px; height:74px; border-radius:50%; background:var(--navy-deep); color:var(--gold-light);
-    display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-style:italic;
-    font-size:1.5rem; margin-bottom:var(--space-s);
-  }
-  .founder-card h3{ font-size:1.25rem; margin-bottom:2px; }
-  .founder-role{ font-size:.82rem; color:var(--gold); font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin-bottom:14px; display:block; }
-  .founder-card p{ font-size:.95rem; }
-
   /* ============ MANIFESTO ============ */
   .manifesto{ background:var(--navy-deep); position:relative; overflow:hidden; }
   .manifesto::before{
@@ -385,6 +377,30 @@
     padding:var(--space-m); border:1px dashed rgba(13,39,71,0.25);
   }
   .testimonial-note p{ font-size:.98rem; }
+  .testimonial-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:var(--space-m); text-align:left; }
+  .testimonial-card{
+    background:var(--white); border:1px solid rgba(13,39,71,0.08); border-radius:var(--radius-m);
+    padding:var(--space-m); box-shadow:var(--shadow-card); display:flex; flex-direction:column;
+  }
+  .testimonial-card blockquote{
+    font-family:var(--font-serif); font-style:italic; color:var(--navy-deep);
+    font-size:1.15rem; line-height:1.5; margin:0 0 var(--space-s);
+  }
+  .testimonial-card .t-name{ font-weight:700; color:var(--navy-deep); font-size:.95rem; }
+  .testimonial-card .t-role{
+    display:block; font-size:.76rem; color:var(--gold); text-transform:uppercase;
+    letter-spacing:.06em; font-weight:700; margin-top:2px;
+  }
+  details.testimonial-full{ margin-top:var(--space-s); }
+  details.testimonial-full summary{
+    cursor:pointer; list-style:none; font-size:.82rem; font-weight:700; color:var(--navy);
+  }
+  details.testimonial-full summary::-webkit-details-marker{ display:none; }
+  details.testimonial-full summary::after{ content:" \2192"; }
+  details.testimonial-full[open] summary::after{ content:" \2191"; }
+  details.testimonial-full .full-text{
+    margin-top:10px; font-size:.92rem; color:var(--gray); white-space:pre-line; line-height:1.7;
+  }
 
   /* ============ FAQ ============ */
   .faq-list{ max-width:760px; margin:0 auto; display:grid; gap:14px; }
@@ -456,7 +472,7 @@
     .process-list{ grid-template-columns:1fr 1fr; }
     .fit-grid{ grid-template-columns:1fr; }
     .compare-grid{ grid-template-columns:1fr; }
-    .founders-grid{ grid-template-columns:1fr; }
+    .testimonial-grid{ grid-template-columns:1fr; }
     .cta-final-grid{ grid-template-columns:1fr; }
     .footer-grid{ grid-template-columns:1fr 1fr; }
   }
@@ -477,7 +493,7 @@
 <header class="site-header">
   <div class="container nav-row">
     <a href="#top" class="brand" aria-label="AlmaLÍDER Mentoria — início">
-      <img class="brand-mark" src="assets/logo-almalider.jpg" alt="Selo AlmaLÍDER Mentoria — árvore com raízes em dourado sobre fundo azul-marinho" width="44" height="44" onerror="this.replaceWith(document.getElementById('brand-mark-fallback').content.cloneNode(true))">
+      <img class="brand-mark" src="assets/logo-almalider.png" alt="Selo AlmaLÍDER Mentoria — árvore com raízes em dourado sobre fundo azul-marinho" width="44" height="44" onerror="this.replaceWith(document.getElementById('brand-mark-fallback').content.cloneNode(true))">
       <span>
         <span class="brand-word">alma<b>LÍDER</b></span>
         <span class="brand-tag">LIDERANÇA CONSCIENTE</span>
@@ -499,7 +515,6 @@
         <li><a href="#sobre" data-evt="nav_sobre">Sobre</a></li>
         <li><a href="#metodo" data-evt="nav_metodo">Método</a></li>
         <li><a href="#jornada" data-evt="nav_jornada">Jornada</a></li>
-        <li><a href="#fundadores" data-evt="nav_fundadores">Fundadores</a></li>
         <li><a href="#faq" data-evt="nav_faq">FAQ</a></li>
         <li class="nav-mobile-cta"><a class="btn btn-gold btn-block" href="#contato" data-evt="nav_cta_mobile">Quero conversar</a></li>
       </ul>
@@ -519,7 +534,7 @@
       <div>
         <p class="eyebrow on-dark">Mentoria Executiva · Metodologia Própria de Liderança Consciente</p>
         <h1>Resultados sustentáveis começam pela forma como você lidera.</h1>
-        <p class="thesis">Performance e humanidade não competem.</p>
+        <p class="thesis">Performance e cuidado com as pessoas não competem.</p>
         <p class="lede">Uma mentoria executiva com método próprio para líderes que querem gerar performance, desenvolver pessoas e construir uma cultura saudável — sem adoecer no processo.</p>
         <div class="hero-ctas">
           <a class="btn btn-gold" href="#contato" data-evt="hero_cta_primary">Quero conversar sobre minha liderança</a>
@@ -528,7 +543,7 @@
         <p class="hero-credential">Mais de 13 anos liderando times — na prática, não na teoria.</p>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <img src="assets/logo-almalider.jpg" alt="" width="420" height="420" class="hero-seal" onerror="this.replaceWith(document.getElementById('hero-seal-fallback').content.cloneNode(true))">
+        <img src="assets/logo-almalider.png" alt="" width="420" height="420" class="hero-seal" onerror="this.replaceWith(document.getElementById('hero-seal-fallback').content.cloneNode(true))">
         <template id="hero-seal-fallback">
           <svg viewBox="0 0 400 460" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="200" cy="230" r="150" stroke="#D6A84B" stroke-opacity="0.25" stroke-width="1"/>
@@ -570,7 +585,7 @@
       <h2 id="tese-title" class="section-title center reveal">Existe uma forma mais consciente de liderar.</h2>
     </div>
     <div class="thesis-grid" style="margin-top:var(--space-m)">
-      <div class="thesis-row reveal"><span class="yes">✓</span><span>Resultado e humanidade podem coexistir.</span></div>
+      <div class="thesis-row reveal"><span class="yes">✓</span><span>Resultado e o cuidado com as pessoas podem coexistir.</span></div>
       <div class="thesis-row reveal"><span class="yes">✓</span><span>Confiança não elimina cobrança.</span></div>
       <div class="thesis-row reveal"><span class="yes">✓</span><span>Cuidado não elimina responsabilidade.</span></div>
       <div class="thesis-row reveal"><span class="yes">✓</span><span>Autonomia não significa ausência de direção.</span></div>
@@ -578,7 +593,7 @@
       <div class="thesis-row reveal"><span class="yes">✓</span><span>Liderança consciente não é permissividade.</span></div>
     </div>
     <div class="thesis-closer reveal">
-      <strong>Performance e humanidade não competem.</strong>
+      <strong>Performance e cuidado com as pessoas não competem.</strong>
     </div>
   </section>
 
@@ -591,7 +606,7 @@
     </div>
 
     <div class="alma-emblem reveal" aria-hidden="true">
-      <img src="assets/logo-almalider.jpg" alt="" width="120" height="120" style="width:120px; height:120px; border-radius:50%; object-fit:cover;" onerror="this.replaceWith(document.getElementById('alma-emblem-fallback').content.cloneNode(true))">
+      <img src="assets/logo-almalider.png" alt="" width="120" height="120" style="width:120px; height:120px; border-radius:50%; object-fit:cover;" onerror="this.replaceWith(document.getElementById('alma-emblem-fallback').content.cloneNode(true))">
       <template id="alma-emblem-fallback">
         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="120" height="120">
           <circle cx="60" cy="60" r="56" stroke="#D6A84B" stroke-width="1.2" opacity="0.5"/>
@@ -761,7 +776,7 @@
           <li><span class="ic">✓</span><span>Precisa desenvolver autonomia no time.</span></li>
           <li><span class="ic">✓</span><span>Quer comunicar melhor, com mais segurança.</span></li>
           <li><span class="ic">✓</span><span>Deseja construir uma equipe forte.</span></li>
-          <li><span class="ic">✓</span><span>Acredita que resultado e humanidade podem caminhar juntos.</span></li>
+          <li><span class="ic">✓</span><span>Acredita que resultado e cuidado com as pessoas podem caminhar juntos.</span></li>
         </ul>
       </div>
       <div class="fit-card no reveal">
@@ -799,38 +814,14 @@
     </div>
   </section>
 
-  <!-- ===================== 10. FUNDADORES ===================== -->
-  <section id="fundadores" aria-labelledby="fundadores-title">
-    <div class="container-narrow" style="text-align:center">
-      <p class="eyebrow">Quem está por trás do método</p>
-      <h2 id="fundadores-title" class="section-title center reveal">Experiência real de liderança, não teoria de palco.</h2>
-      <p class="section-lede center reveal">A AlmaLÍDER® é conduzida por Rodrigo Pacheco e Patrícia Novais — mais de 13 anos liderando times, em contextos reais de pressão por resultado.</p>
-    </div>
-    <div class="founders-grid" style="margin-top:var(--space-m)">
-      <div class="founder-card reveal">
-        <div class="founder-avatar" aria-hidden="true">RP</div>
-        <h3>Rodrigo Pacheco</h3>
-        <span class="founder-role">Cofundador · AlmaLÍDER®</span>
-        <p>Mais de 13 anos liderando times em ambientes de alta cobrança. Construiu equipes, formou líderes e viveu de perto os efeitos de uma liderança sem método — o que moldou sua defesa de que autoridade se constrói, e não se impõe.</p>
-      </div>
-      <div class="founder-card reveal">
-        <div class="founder-avatar" aria-hidden="true">PN</div>
-        <h3>Patrícia Novais</h3>
-        <span class="founder-role">Cofundadora · AlmaLÍDER®</span>
-        <p>Mais de 13 anos liderando times, com vivência prática de gestão de pessoas sob pressão por resultado. Defende que performance e saúde não são objetivos concorrentes — são construídos juntos, com método.</p>
-      </div>
-    </div>
-    <!-- [INSERIR: fotos autorais dos fundadores para substituir os monogramas, quando disponíveis] -->
-  </section>
-
   <!-- ===================== 11. MANIFESTO ===================== -->
   <section class="manifesto" aria-labelledby="manifesto-title">
     <div class="container manifesto-text">
       <h2 id="manifesto-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Manifesto AlmaLÍDER</h2>
       <p class="reveal">Acreditamos que resultados importam. Mas acreditamos que o caminho usado para alcançá-los importa tanto quanto eles.</p>
-      <p class="reveal">Defendemos organizações que crescem sem perder sua humanidade. Equipes que performam sem adoecer. Líderes que desenvolvem antes de controlar.</p>
+      <p class="reveal">Defendemos organizações que crescem sem perder o cuidado com as pessoas. Equipes que performam sem adoecer. Líderes que desenvolvem antes de controlar.</p>
       <p class="reveal">Pessoas que compreendem que autoridade vem do cargo, mas confiança é conquistada todos os dias.</p>
-      <p class="final reveal">Performance e humanidade não competem.</p>
+      <p class="final reveal">Performance e cuidado com as pessoas não competem.</p>
     </div>
   </section>
 
@@ -838,9 +829,199 @@
   <section class="on-ivory" aria-labelledby="prova-title">
     <div class="container-narrow" style="text-align:center">
       <p class="eyebrow">O que dizem os mentorados</p>
-      <h2 id="prova-title" class="section-title center reveal">Prova social</h2>
-      <div class="testimonial-note reveal">
-        <p>Os primeiros depoimentos autorizados de mentorados serão publicados aqui. <br><em>[INSERIR: depoimentos reais, com nome e cargo autorizados pelo mentorado — nenhum depoimento fictício foi criado para esta página]</em></p>
+      <h2 id="prova-title" class="section-title center reveal">Histórias reais de quem viveu a mudança.</h2>
+      <p class="section-lede center reveal">Relatos de mentorados, com autorização para uso de nome e cargo.</p>
+    </div>
+
+    <div class="testimonial-grid" style="margin-top:var(--space-m)">
+      <div class="testimonial-card reveal">
+        <blockquote>"Acho que foi quando parei de querer ser o mais rápido da sala que comecei, de fato, a liderar."</blockquote>
+        <span class="t-name">Rodrigo Almeida</span>
+        <span class="t-role">Gerente Distrital</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">Se você tivesse perguntado há um ano qual era meu maior problema como líder, eu provavelmente responderia que era falta de tempo.
+
+Hoje eu responderia diferente.
+
+Meu problema era que eu queria participar de tudo.
+
+Eu lembro de uma reunião em que um representante veio me perguntar como responder um médico sobre uma situação relativamente simples. Antes mesmo de ele terminar de explicar, eu já estava dizendo o que faria.
+
+Quando ele saiu da sala, um gerente que estava comigo comentou:
+
+"Você percebeu que ele nem conseguiu terminar a pergunta?"
+
+Aquilo ficou comigo. Porque eu fazia isso o tempo inteiro e nem percebia.
+
+Sempre achei que estava ajudando. Na verdade, eu estava impedindo as pessoas de pensar.
+
+Não foi uma mudança de uma semana para outra. No começo era quase um exercício físico ficar quieto.
+
+Hoje ainda respondo quando preciso, claro. Mas primeiro eu tento entender como a pessoa está raciocinando. Curiosamente, as melhores soluções muitas vezes vêm delas.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Eu aprendi que clareza também é uma forma de respeito."</blockquote>
+        <span class="t-name">Mariana Ribeiro</span>
+        <span class="t-role">Coordenadora de Operações</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">Eu morria de medo de dar feedback. Não é exagero.
+
+Eu escrevia tópicos, ensaiava no carro antes da reunião, imaginava todas as respostas possíveis... E, mesmo assim, muitas vezes desistia.
+
+Um dia um colaborador cometeu um erro que eu já tinha percebido fazia semanas. Eu nunca tinha falado sobre aquilo.
+
+Quando finalmente conversamos, ele olhou para mim e disse:
+
+"Se você tivesse me falado antes, eu teria corrigido."
+
+Aquilo me desmontou. Eu achava que estava sendo cuidadosa. Na verdade, eu só estava adiando um desconforto que depois ficou muito maior.
+
+Hoje continuo achando feedback uma conversa delicada. A diferença é que ela deixou de ser um bicho de sete cabeças.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Hoje ainda gosto de acompanhar de perto. Mas já não preciso ser o gargalo da operação."</blockquote>
+        <span class="t-name">Felipe Soares</span>
+        <span class="t-role">Diretor Comercial</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">Eu sempre gostei de resolver problema. Acho que foi isso que me fez crescer na carreira.
+
+Só que ninguém me avisou que aquilo que me ajudou como vendedor podia atrapalhar quando virei líder.
+
+Eu resolvia tudo. Tudo mesmo.
+
+Até que um dia saí de férias. No segundo dia já estavam me ligando para aprovar coisas que nem precisavam da minha aprovação.
+
+Eu fiquei bravo. Depois percebi que a culpa não era deles. Eu tinha ensinado que tudo precisava passar por mim.
+
+Essa foi uma das conversas mais duras que tive durante a mentoria. Porque é difícil admitir que o problema também começa na gente.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Hoje continuo tendo conversas difíceis. Só que agora elas terminam com mais clareza do que começaram."</blockquote>
+        <span class="t-name">Juliana Castro</span>
+        <span class="t-role">Gerente de RH</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">Eu sempre dizia que minha porta estava aberta. E estava mesmo.
+
+O problema é que as pessoas entravam na minha sala, conversavam comigo e saíam sem saber exatamente o que precisavam fazer. Eu evitava ser muito direta porque queria preservar o relacionamento.
+
+Só que um dia uma colaboradora me perguntou:
+
+"Juliana... você está satisfeita comigo ou não?"
+
+Aquilo me mostrou que eu estava tentando ser tão cuidadosa que acabava deixando as pessoas inseguras.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Nesses cinco segundos começaram a aparecer ideias que antes eu nunca escutava."</blockquote>
+        <span class="t-name">Gustavo Nogueira</span>
+        <span class="t-role">Gerente Industrial</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">Eu tinha um hábito curioso. Sempre que alguém começava uma frase com "acho que...", eu interrompia para dar minha opinião. Fazia isso naturalmente.
+
+Um dia percebi que minha equipe quase nunca terminava um raciocínio na minha frente. Não era porque faltava ideia. Era porque eu ocupava todos os espaços da conversa.
+
+Parece uma mudança pequena, mas comecei simplesmente a esperar. Esperar cinco segundos. Parece pouco.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Não sei. Vamos pensar juntos." — foi justamente depois disso que senti as pessoas confiando mais em mim.</blockquote>
+        <span class="t-name">Patrícia Duarte</span>
+        <span class="t-role">Gerente de Marketing</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">Acho que minha maior insegurança era querer parecer preparada o tempo inteiro. Eu confundia liderança com ter resposta para tudo.
+
+Quando alguém fazia uma pergunta e eu não sabia responder, aquilo me incomodava demais.
+
+Depois fui entendendo que a equipe não esperava perfeição. Esperava direção.
+
+Hoje não tenho problema nenhum em responder: "Não sei. Vamos pensar juntos."
+
+Engraçado que foi justamente depois disso que senti as pessoas confiando mais em mim.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Cultura não muda num treinamento. Ela muda nas pequenas decisões do dia a dia."</blockquote>
+        <span class="t-name">Ricardo Menezes</span>
+        <span class="t-role">Diretor de Operações</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">O primeiro indicador que melhorou não apareceu no Excel. Apareceu no café.
+
+Antes cada um sentava num canto. Quase não existia troca entre áreas.
+
+Depois de alguns meses comecei a perceber as pessoas discutindo soluções juntas, sem ninguém mandar.
+
+Foi quando entendi que cultura não muda num treinamento. Ela muda nas pequenas decisões do dia a dia.
+
+Esse tipo de resultado não aparece em relatório. Mas muda completamente uma equipe.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Nas últimas férias levei notebook. Nem abri. Para mim foi uma vitória enorme."</blockquote>
+        <span class="t-name">Ana Luiza Prado</span>
+        <span class="t-role">Coordenadora Financeira</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">Minhas férias sempre eram meio falsas. Eu saía da empresa. Mas a empresa não saía de mim.
+
+Respondia mensagem na praia. Aprovava pagamento no restaurante. Fazia reunião pelo celular. Eu dizia que era responsabilidade.
+
+Hoje vejo que era falta de preparo da equipe... e um pouco de dificuldade minha em confiar.
+
+Nas últimas férias levei notebook. Nem abri. Parece uma coisa pequena. Para mim foi uma vitória enorme.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Eu corrigia o caminho, mesmo quando o resultado era bom. Hoje ainda me pego fazendo isso — a diferença é que agora eu paro antes."</blockquote>
+        <span class="t-name">Eduardo Carvalho</span>
+        <span class="t-role">CEO</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">Uma das frases que mais me incomodaram foi:
+
+"Eduardo, você corrige até quando a pessoa chega exatamente no resultado que queria."
+
+Eu ri. Mas depois percebi que era verdade. Eu corrigia o caminho, mesmo quando o resultado era bom — só porque não era o caminho que eu teria escolhido.
+
+Demorei para entender que autonomia exige aceitar estilos diferentes.
+
+Hoje ainda me pego fazendo isso. A diferença é que agora eu paro antes.</p>
+        </details>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <blockquote>"Talvez o maior sinal de confiança seja esse: quando as pessoas não têm medo de dizer que você pode estar errado."</blockquote>
+        <span class="t-name">Mariana Lopes</span>
+        <span class="t-role">Gerente Comercial</span>
+        <details class="testimonial-full">
+          <summary>Ler a história completa</summary>
+          <p class="full-text">A mudança mais importante não aconteceu comigo. Aconteceu com a equipe.
+
+Antes ninguém discordava de mim. Eu achava ótimo. Hoje vejo que era um problema.
+
+Num planejamento deste ano, uma pessoa trouxe uma ideia completamente diferente da minha. Ficamos quase vinte minutos debatendo. No final seguimos a proposta dela. E deu certo.
+
+Quando saí da reunião pensei: "Há um tempo atrás isso nunca teria acontecido."
+
+Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo de dizer que você pode estar errado.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -961,7 +1142,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="assets/logo-almalider.jpg" alt="Selo AlmaLÍDER Mentoria" width="40" height="40" style="border-radius:50%; object-fit:cover; flex:none;" onerror="this.remove()">
+          <img src="assets/logo-almalider.png" alt="Selo AlmaLÍDER Mentoria" width="40" height="40" style="border-radius:50%; object-fit:cover; flex:none;" onerror="this.remove()">
           <span class="brand-word">alma<b>LÍDER</b></span>
         </div>
         <p>Mentoria executiva e metodologia proprietária de Liderança Consciente. Resultados sustentáveis por meio das pessoas — nunca às custas delas.</p>
@@ -986,7 +1167,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> AlmaLÍDER® Mentoria. Todos os direitos reservados.</span>
-      <span>AlmaLÍDER® é marca de Rodrigo Pacheco e Patrícia Novais. <em>[INSERIR CNPJ, caso a operação venha a ser formalizada como pessoa jurídica]</em></span>
+      <span>AlmaLÍDER® é marca registrada da AlmaLÍDER® Mentoria. <em>[INSERIR CNPJ, caso a operação venha a ser formalizada como pessoa jurídica]</em></span>
     </div>
   </div>
 </footer>
