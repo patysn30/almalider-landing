@@ -63,39 +63,6 @@
   }
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Para quem é a mentoria AlmaLÍDER?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Para gestores, coordenadores, gerentes, diretores e donos de negócio que já lideram ao menos uma pessoa e sentem a pressão por resultado no dia a dia — de qualquer setor, em qualquer estágio da liderança." }
-    },
-    {
-      "@type": "Question",
-      "name": "Preciso já ocupar um cargo formal de liderança?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Não precisa de um título formal. O critério é liderar pessoas na prática — com ou sem cargo de gestão reconhecido no organograma." }
-    },
-    {
-      "@type": "Question",
-      "name": "Como os encontros funcionam?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Sessões estruturadas por videoconferência, com diagnóstico inicial, ferramentas próprias, aplicação prática entre encontros e acompanhamento contínuo da evolução." }
-    },
-    {
-      "@type": "Question",
-      "name": "A mentoria é individual ou em grupo?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Existem formatos individuais e em grupo. O formato mais adequado é definido a partir do seu diagnóstico inicial." }
-    },
-    {
-      "@type": "Question",
-      "name": "A mentoria substitui terapia?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Não. A AlmaLÍDER trabalha desenvolvimento de liderança e gestão — não substitui acompanhamento clínico ou psicológico, e sempre respeita esse limite quando o tema exige apoio especializado." }
-    }
-  ]
-}
-</script>
 
 <style>
   /* ============ DESIGN TOKENS ============ */
@@ -292,6 +259,7 @@
   .alma-emblem{ text-align:center; margin-bottom:var(--space-l); }
   .alma-emblem svg{ width:120px; height:120px; }
   .pillars{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-s); max-width:960px; margin:0 auto; }
+  .pillars.pillars-4{ grid-template-columns:repeat(4,1fr); max-width:900px; }
   .pillar-card{
     background:var(--white); border:1px solid rgba(13,39,71,0.08); border-radius:var(--radius-m);
     padding:var(--space-m) var(--space-s); text-align:center; box-shadow:var(--shadow-card);
@@ -304,51 +272,11 @@
   .modules{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-s); }
   .module{
     background:var(--white); border:1px solid rgba(13,39,71,0.1); border-radius:var(--radius-m);
-    overflow:hidden; transition:box-shadow .2s ease, border-color .2s ease;
+    display:flex; align-items:flex-start; gap:14px; padding:var(--space-s);
   }
-  .module[open]{ box-shadow:var(--shadow-card); border-color:rgba(214,168,75,0.5); }
-  .module summary{
-    cursor:pointer; list-style:none; padding:var(--space-s) var(--space-s) var(--space-xs); display:flex;
-    align-items:flex-start; gap:14px; font-family:var(--font-sans);
-  }
-  .module summary::-webkit-details-marker{ display:none; }
   .module .m-num{ font-family:var(--font-serif); font-style:italic; color:var(--gold); font-size:1.5rem; flex:none; }
   .module .m-head h3{ font-size:1.15rem; margin-bottom:4px; }
   .module .m-head .m-q{ font-family:var(--font-serif); font-style:italic; color:var(--navy-mid); font-size:.98rem; }
-  .module .m-plus{ margin-left:auto; font-size:1.3rem; color:var(--gold); flex:none; transition:transform .2s ease; }
-  .module[open] .m-plus{ transform:rotate(45deg); }
-  .module-body{ padding:0 var(--space-s) var(--space-s) calc(14px + 1.5rem + 14px); }
-  .module-body p{ font-size:.92rem; margin-bottom:10px; }
-  .module-body .m-label{ font-weight:700; color:var(--navy-deep); font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; }
-  .module-body .m-themes{ display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
-  .module-body .m-themes span{ font-size:.78rem; background:var(--ivory); color:var(--navy); padding:4px 10px; border-radius:100px; }
-
-  /* ============ COMO FUNCIONA ============ */
-  .process-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-m); counter-reset:step; }
-  .process-item{ position:relative; padding-left:44px; }
-  .process-item::before{
-    counter-increment:step; content:counter(step); position:absolute; left:0; top:0; width:32px; height:32px;
-    border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center;
-    font-family:var(--font-serif); font-style:italic; color:var(--gold); font-size:1rem;
-  }
-  .process-item h4{ font-size:1.02rem; margin-bottom:6px; }
-  .process-item p{ font-size:.92rem; }
-
-  /* ============ ENTREGAVEIS ============ */
-  .deliver-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px 32px; max-width:820px; margin:0 auto; }
-  .deliver-item{ display:flex; gap:14px; align-items:flex-start; font-size:1rem; color:var(--white); }
-  .deliver-item .dot{ width:7px; height:7px; border-radius:50%; background:var(--gold); margin-top:9px; flex:none; }
-
-  /* ============ PARA QUEM É ============ */
-  .fit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:var(--space-m); }
-  .fit-card{ background:var(--white); border-radius:var(--radius-m); padding:var(--space-m); border:1px solid rgba(13,39,71,0.08); }
-  .fit-card.no{ background:var(--ivory); }
-  .fit-card h3{ font-size:1.2rem; margin-bottom:var(--space-s); }
-  .fit-card ul{ display:grid; gap:12px; }
-  .fit-card li{ display:flex; gap:12px; font-size:.98rem; color:var(--navy-deep); }
-  .fit-card .ic{ flex:none; font-weight:700; }
-  .fit-card.yes .ic{ color:var(--navy); }
-  .fit-card.no .ic{ color:var(--gold); }
 
   /* ============ DIFERENCIAL ============ */
   .compare-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-s); align-items:stretch; }
@@ -403,18 +331,6 @@
     margin-top:10px; font-size:.92rem; color:var(--gray); white-space:pre-line; line-height:1.7;
   }
 
-  /* ============ FAQ ============ */
-  .faq-list{ max-width:760px; margin:0 auto; display:grid; gap:14px; }
-  details.faq-item{ border:1px solid rgba(13,39,71,0.1); border-radius:var(--radius-s); padding:18px 22px; background:var(--white); }
-  details.faq-item summary{
-    cursor:pointer; list-style:none; font-weight:700; color:var(--navy-deep); display:flex; justify-content:space-between;
-    gap:14px; align-items:center; font-size:1rem;
-  }
-  details.faq-item summary::-webkit-details-marker{ display:none; }
-  details.faq-item summary::after{ content:"+"; color:var(--gold); font-size:1.3rem; flex:none; }
-  details.faq-item[open] summary::after{ content:"–"; }
-  details.faq-item p{ margin-top:12px; font-size:.95rem; }
-
   /* ============ CTA FINAL / FORM ============ */
   .cta-final{ background:var(--navy-deep); }
   .cta-final-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:var(--space-l); align-items:start; }
@@ -468,10 +384,8 @@
     .hero-grid{ grid-template-columns:1fr; }
     .hero-visual{ order:-1; max-width:260px; margin:0 auto var(--space-s); }
     .thesis-grid{ grid-template-columns:1fr; }
-    .pillars{ grid-template-columns:repeat(2,1fr); }
+    .pillars, .pillars.pillars-4{ grid-template-columns:repeat(2,1fr); }
     .modules{ grid-template-columns:1fr 1fr; }
-    .process-list{ grid-template-columns:1fr 1fr; }
-    .fit-grid{ grid-template-columns:1fr; }
     .compare-grid{ grid-template-columns:1fr; }
     .testimonial-grid{ grid-template-columns:1fr; }
     .cta-final-grid{ grid-template-columns:1fr; }
@@ -479,10 +393,8 @@
   }
   @media (max-width:600px){
     .modules{ grid-template-columns:1fr; }
-    .process-list{ grid-template-columns:1fr; }
-    .deliver-grid{ grid-template-columns:1fr; }
     .form-row.two{ grid-template-columns:1fr; }
-    .pillars{ grid-template-columns:1fr; }
+    .pillars, .pillars.pillars-4{ grid-template-columns:1fr; }
     .footer-grid{ grid-template-columns:1fr; }
     section{ padding:var(--space-l) 0; }
   }
@@ -513,10 +425,10 @@
 
     <nav class="main-nav" aria-label="Navegação principal">
       <ul>
-        <li><a href="#sobre" data-evt="nav_sobre">Sobre</a></li>
-        <li><a href="#metodo" data-evt="nav_metodo">Método</a></li>
+        <li><a href="#metodo" data-evt="nav_metodo">O Método</a></li>
+        <li><a href="#ferramentas" data-evt="nav_ferramentas">Ferramentas</a></li>
         <li><a href="#jornada" data-evt="nav_jornada">Jornada</a></li>
-        <li><a href="#faq" data-evt="nav_faq">FAQ</a></li>
+        <li><a href="#historias" data-evt="nav_historias">Histórias</a></li>
         <li class="nav-mobile-cta"><a class="btn btn-gold btn-block" href="#contato" data-evt="nav_cta_mobile">Quero conversar</a></li>
       </ul>
     </nav>
@@ -598,12 +510,12 @@
     </div>
   </section>
 
-  <!-- ===================== 4. O QUE É A ALMALÍDER ===================== -->
-  <section class="on-ivory" id="sobre" aria-labelledby="alma-title">
+  <!-- ===================== 4. O MÉTODO ===================== -->
+  <section class="on-ivory" id="metodo" aria-labelledby="alma-title">
     <div class="container-narrow" style="text-align:center">
-      <p class="eyebrow">O sistema por trás do método</p>
-      <h2 id="alma-title" class="section-title center reveal">AlmaLÍDER® é uma metodologia, não apenas uma mentoria.</h2>
-      <p class="section-lede center reveal">A AlmaLÍDER® é uma mentoria executiva estruturada em um método proprietário de desenvolvimento da liderança — o <strong>Sistema ALMA®</strong>. Ele integra seis dimensões que sustentam qualquer liderança madura.</p>
+      <p class="eyebrow">O Método AlmaLÍDER®</p>
+      <h2 id="alma-title" class="section-title center reveal">Existe uma arquitetura por trás desta mentoria.</h2>
+      <p class="section-lede center reveal">A AlmaLÍDER® não é uma coleção de conselhos sobre liderança. É uma metodologia proprietária — o <strong>Sistema ALMA®</strong> — construída a partir de anos de prática real, estruturada, testada e protegida como propriedade intelectual da marca.</p>
     </div>
 
     <div class="alma-emblem reveal" aria-hidden="true">
@@ -617,220 +529,101 @@
       </template>
     </div>
 
-    <div class="pillars">
-      <div class="pillar-card reveal"><span class="letter">01</span><h4>Consciência</h4><p>Identidade, valores e estilo de liderança.</p></div>
-      <div class="pillar-card reveal"><span class="letter">02</span><h4>Confiança</h4><p>Segurança psicológica e presença.</p></div>
-      <div class="pillar-card reveal"><span class="letter">03</span><h4>Direção</h4><p>Foco, prioridade e execução consistente.</p></div>
-      <div class="pillar-card reveal"><span class="letter">04</span><h4>Comunicação</h4><p>Conversas e feedbacks que mudam a performance.</p></div>
-      <div class="pillar-card reveal"><span class="letter">05</span><h4>Desenvolvimento</h4><p>Autonomia e crescimento da equipe.</p></div>
-      <div class="pillar-card reveal"><span class="letter">06</span><h4>Sustentabilidade</h4><p>Performance com saúde, no longo prazo.</p></div>
+    <div class="pillars pillars-4">
+      <div class="pillar-card reveal"><h4 style="font-style:italic; font-family:var(--font-serif);">Existe</h4><p>Um sistema com nome, estrutura e método — não um conjunto solto de boas práticas.</p></div>
+      <div class="pillar-card reveal"><h4 style="font-style:italic; font-family:var(--font-serif);">É proprietário</h4><p>Desenvolvido pela AlmaLÍDER®, registrado como propriedade intelectual da marca.</p></div>
+      <div class="pillar-card reveal"><h4 style="font-style:italic; font-family:var(--font-serif);">É prático</h4><p>Cada etapa gera uma ação real com sua equipe — não apenas reflexão.</p></div>
+      <div class="pillar-card reveal"><h4 style="font-style:italic; font-family:var(--font-serif);">Gera transformação</h4><p>Resultado observável na forma como você decide, comunica e desenvolve pessoas.</p></div>
     </div>
   </section>
 
-  <!-- ===================== 5. JORNADA EM 6 MÓDULOS ===================== -->
+  <!-- ===================== 5. FERRAMENTAS ===================== -->
+  <section id="ferramentas" aria-labelledby="ferramentas-title">
+    <div class="container-narrow" style="text-align:center">
+      <p class="eyebrow">Instrumentos proprietários</p>
+      <h2 id="ferramentas-title" class="section-title center reveal">Um método se sustenta em ferramentas próprias.</h2>
+      <p class="section-lede center reveal">Ao longo da jornada, você é acompanhado por instrumentos desenvolvidos exclusivamente pela AlmaLÍDER® — cada um com uma função clara. O conteúdo interno de cada ferramenta é parte da propriedade intelectual da metodologia.</p>
+    </div>
+    <div class="pillars" style="margin-top:var(--space-m);">
+      <div class="pillar-card reveal"><h4>RX do Líder®</h4><p>Identifica, com precisão, onde está a maior oportunidade de evolução da sua liderança agora.</p></div>
+      <div class="pillar-card reveal"><h4>Radar da Liderança®</h4><p>Revela quais capacidades sustentam sua atuação — e quais já estão custando mais caro do que parece.</p></div>
+      <div class="pillar-card reveal"><h4>Espelho da Liderança®</h4><p>Conduz você até a raiz dos comportamentos que se repetem, sem forçar julgamento.</p></div>
+      <div class="pillar-card reveal"><h4>Rota da Performance®</h4><p>Transforma clareza em plano de ação real, com progresso observável semana a semana.</p></div>
+      <div class="pillar-card reveal"><h4>Arquitetura do Desenvolvimento®</h4><p>Estrutura como você desenvolve cada pessoa da sua equipe, de forma recorrente.</p></div>
+      <div class="pillar-card reveal"><h4>Sistema ALMA®</h4><p>A espinha dorsal que integra todos os instrumentos em uma única jornada coerente.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. JORNADA EM 6 MÓDULOS ===================== -->
   <section id="jornada" aria-labelledby="jornada-title">
     <div class="container-narrow" style="text-align:center">
       <p class="eyebrow">A jornada AlmaLÍDER®</p>
       <h2 id="jornada-title" class="section-title center reveal">Seis módulos. Uma transformação contínua.</h2>
-      <p class="section-lede center reveal">Cada módulo entrega uma nova consciência, uma ferramenta prática e uma ação real com a equipe. Clique para explorar.</p>
+      <p class="section-lede center reveal">Cada módulo entrega uma nova consciência, uma ferramenta prática e uma ação real com a equipe.</p>
     </div>
 
     <div class="modules" style="margin-top:var(--space-m)">
-      <details class="module reveal">
-        <summary>
-          <span class="m-num">01</span>
-          <span class="m-head"><h3>Despertar</h3><span class="m-q">Que líder você está sendo, de fato?</span></span>
-          <span class="m-plus">+</span>
-        </summary>
-        <div class="module-body">
-          <p><span class="m-label">Transformação:</span> gerar consciência sobre identidade, estilo de liderança, crenças, valores e comportamentos.</p>
-          <p><span class="m-label">Temas:</span></p>
-          <div class="m-themes"><span>Autoconhecimento</span><span>Diagnóstico de liderança</span><span>Crenças limitantes</span><span>Valores</span><span>Identidade</span></div>
-          <p style="margin-top:10px"><span class="m-label">Resultado esperado:</span> clareza sobre o líder que você quer se tornar.</p>
-        </div>
-      </details>
-
-      <details class="module reveal">
-        <summary>
-          <span class="m-num">02</span>
-          <span class="m-head"><h3>Conexão</h3><span class="m-q">Sua equipe confia em você o suficiente para ser honesta?</span></span>
-          <span class="m-plus">+</span>
-        </summary>
-        <div class="module-body">
-          <p><span class="m-label">Transformação:</span> fortalecer confiança, segurança psicológica, escuta e relações.</p>
-          <p><span class="m-label">Temas:</span></p>
-          <div class="m-themes"><span>Confiança</span><span>Credibilidade</span><span>Vulnerabilidade responsável</span><span>Reconhecimento</span><span>Presença</span></div>
-          <p style="margin-top:10px"><span class="m-label">Resultado esperado:</span> um ambiente onde a equipe fala a verdade antes de esconder problemas.</p>
-        </div>
-      </details>
-
-      <details class="module reveal">
-        <summary>
-          <span class="m-num">03</span>
-          <span class="m-head"><h3>Direção</h3><span class="m-q">Sua intenção já virou execução?</span></span>
-          <span class="m-plus">+</span>
-        </summary>
-        <div class="module-body">
-          <p><span class="m-label">Transformação:</span> transformar intenção em execução consistente.</p>
-          <p><span class="m-label">Temas:</span></p>
-          <div class="m-themes"><span>Foco</span><span>Priorização</span><span>Metas claras</span><span>Indicadores</span><span>Rituais de execução</span></div>
-          <p style="margin-top:10px"><span class="m-label">Resultado esperado:</span> menos urgências, mais clareza de expectativas.</p>
-        </div>
-      </details>
-
-      <details class="module reveal">
-        <summary>
-          <span class="m-num">04</span>
-          <span class="m-head"><h3>Comunicação</h3><span class="m-q">Suas conversas mudam alguma coisa?</span></span>
-          <span class="m-plus">+</span>
-        </summary>
-        <div class="module-body">
-          <p><span class="m-label">Transformação:</span> melhorar conversas, feedbacks e alinhamentos.</p>
-          <p><span class="m-label">Temas:</span></p>
-          <div class="m-themes"><span>Comunicação clara</span><span>Feedback</span><span>Conversas difíceis</span><span>Reuniões produtivas</span></div>
-          <p style="margin-top:10px"><span class="m-label">Resultado esperado:</span> conversas que geram acordo, não desgaste.</p>
-        </div>
-      </details>
-
-      <details class="module reveal">
-        <summary>
-          <span class="m-num">05</span>
-          <span class="m-head"><h3>Desenvolvimento</h3><span class="m-q">Seu time cresce, ou só entrega?</span></span>
-          <span class="m-plus">+</span>
-        </summary>
-        <div class="module-body">
-          <p><span class="m-label">Transformação:</span> desenvolver pessoas, ampliar autonomia e reduzir dependência.</p>
-          <p><span class="m-label">Temas:</span></p>
-          <div class="m-themes"><span>Individualização</span><span>Delegação</span><span>Plano de desenvolvimento</span><span>Sucessão</span></div>
-          <p style="margin-top:10px"><span class="m-label">Resultado esperado:</span> uma equipe que anda com as próprias pernas.</p>
-        </div>
-      </details>
-
-      <details class="module reveal">
-        <summary>
-          <span class="m-num">06</span>
-          <span class="m-head"><h3>Sustentabilidade</h3><span class="m-q">Esse ritmo se sustenta daqui a um ano?</span></span>
-          <span class="m-plus">+</span>
-        </summary>
-        <div class="module-body">
-          <p><span class="m-label">Transformação:</span> manter resultados sem comprometer pessoas, cultura e capacidade futura.</p>
-          <p><span class="m-label">Temas:</span></p>
-          <div class="m-themes"><span>Limites</span><span>Prevenção do esgotamento</span><span>Acordos saudáveis</span><span>Revisão de 90 dias</span></div>
-          <p style="margin-top:10px"><span class="m-label">Resultado esperado:</span> performance que se sustenta — não que se esgota.</p>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- ===================== 6. COMO FUNCIONA ===================== -->
-  <section class="on-ivory" id="metodo" aria-labelledby="funciona-title">
-    <div class="container-narrow" style="text-align:center">
-      <p class="eyebrow">Estrutura da mentoria</p>
-      <h2 id="funciona-title" class="section-title center reveal">Como a mentoria funciona.</h2>
-      <p class="section-lede center reveal">Um processo estruturado — não conversas soltas sobre liderança.</p>
-    </div>
-
-    <div class="process-list" style="margin-top:var(--space-m)">
-      <div class="process-item reveal"><h4>Diagnóstico inicial</h4><p>Avaliação da sua liderança e do contexto da sua equipe antes do primeiro módulo.</p></div>
-      <div class="process-item reveal"><h4>Sessões estruturadas</h4><p>Encontros individuais, com formato ajustado ao seu momento e à sua disponibilidade.</p></div>
-      <div class="process-item reveal"><h4>Workbook do mentorado</h4><p>Material de apoio para registrar reflexões, decisões e evolução ao longo da jornada.</p></div>
-      <div class="process-item reveal"><h4>Ferramentas próprias</h4><p>Instrumentos de diagnóstico, reflexão, ação e acompanhamento — não teoria solta.</p></div>
-      <div class="process-item reveal"><h4>Aplicação entre encontros</h4><p>Cada módulo gera uma ação real com a equipe, não apenas uma reflexão pessoal.</p></div>
-      <div class="process-item reveal"><h4>Acompanhamento contínuo</h4><p>Revisão de evolução e ajuste de rota ao longo do processo.</p></div>
-      <div class="process-item reveal"><h4>Plano de ação</h4><p>Prioridades e próximos passos claros a cada etapa.</p></div>
-      <div class="process-item reveal"><h4>Revisão de evolução</h4><p>Comparação entre o diagnóstico inicial e os avanços conquistados.</p></div>
-      <div class="process-item reveal"><h4>Plano de continuidade</h4><p>Estrutura para sustentar os resultados depois da mentoria.</p></div>
-    </div>
-  </section>
-
-  <!-- ===================== 7. O QUE O LÍDER LEVA ===================== -->
-  <section class="on-navy" aria-labelledby="leva-title">
-    <div class="container-narrow" style="text-align:center">
-      <p class="eyebrow on-dark">Entregáveis concretos</p>
-      <h2 id="leva-title" class="section-title center reveal">O que você leva da jornada.</h2>
-    </div>
-    <div class="deliver-grid" style="margin-top:var(--space-m)">
-      <div class="deliver-item reveal"><span class="dot"></span><span>Diagnóstico da própria liderança</span></div>
-      <div class="deliver-item reveal"><span class="dot"></span><span>Clareza sobre prioridades</span></div>
-      <div class="deliver-item reveal"><span class="dot"></span><span>Ferramentas para conversas difíceis</span></div>
-      <div class="deliver-item reveal"><span class="dot"></span><span>Método próprio para delegar</span></div>
-      <div class="deliver-item reveal"><span class="dot"></span><span>Plano de desenvolvimento da equipe</span></div>
-      <div class="deliver-item reveal"><span class="dot"></span><span>Rituais de execução aplicáveis</span></div>
-      <div class="deliver-item reveal"><span class="dot"></span><span>Plano de 90 dias</span></div>
-      <div class="deliver-item reveal"><span class="dot"></span><span>Estrutura para sustentar performance e saúde</span></div>
-    </div>
-  </section>
-
-  <!-- ===================== 8. PARA QUEM É ===================== -->
-  <section aria-labelledby="paraquem-title">
-    <div class="container-narrow" style="text-align:center">
-      <p class="eyebrow">Encaixe, não venda</p>
-      <h2 id="paraquem-title" class="section-title center reveal">Para quem é a AlmaLÍDER®.</h2>
-    </div>
-    <div class="fit-grid" style="margin-top:var(--space-m)">
-      <div class="fit-card yes reveal">
-        <h3>A mentoria é para quem</h3>
-        <ul>
-          <li><span class="ic">✓</span><span>Já lidera pessoas.</span></li>
-          <li><span class="ic">✓</span><span>Sente pressão constante por resultado.</span></li>
-          <li><span class="ic">✓</span><span>Quer deixar de centralizar tudo.</span></li>
-          <li><span class="ic">✓</span><span>Precisa desenvolver autonomia no time.</span></li>
-          <li><span class="ic">✓</span><span>Quer comunicar melhor, com mais segurança.</span></li>
-          <li><span class="ic">✓</span><span>Deseja construir uma equipe forte.</span></li>
-          <li><span class="ic">✓</span><span>Acredita que resultado e cuidado com as pessoas podem caminhar juntos.</span></li>
-        </ul>
+      <div class="module reveal">
+        <span class="m-num">01</span>
+        <div class="m-head"><h3>Despertar</h3><span class="m-q">Que líder você está sendo, de fato?</span></div>
+        <p style="margin-top:10px; font-size:.92rem;">Transformação: consciência sobre identidade e estilo de liderança.</p>
       </div>
-      <div class="fit-card no reveal">
-        <h3>Talvez não seja para você se</h3>
-        <ul>
-          <li><span class="ic">–</span><span>Busca uma fórmula rápida.</span></li>
-          <li><span class="ic">–</span><span>Espera que o mentor resolva os problemas por você.</span></li>
-          <li><span class="ic">–</span><span>Não está disposto a rever comportamentos.</span></li>
-          <li><span class="ic">–</span><span>Procura apenas inspiração.</span></li>
-          <li><span class="ic">–</span><span>Não pretende aplicar o que aprender.</span></li>
-        </ul>
+      <div class="module reveal">
+        <span class="m-num">02</span>
+        <div class="m-head"><h3>Conexão</h3><span class="m-q">Sua equipe confia em você o suficiente para ser honesta?</span></div>
+        <p style="margin-top:10px; font-size:.92rem;">Transformação: confiança e segurança psicológica reais.</p>
+      </div>
+      <div class="module reveal">
+        <span class="m-num">03</span>
+        <div class="m-head"><h3>Direção</h3><span class="m-q">Sua intenção já virou execução?</span></div>
+        <p style="margin-top:10px; font-size:.92rem;">Transformação: intenção convertida em execução consistente.</p>
+      </div>
+      <div class="module reveal">
+        <span class="m-num">04</span>
+        <div class="m-head"><h3>Comunicação</h3><span class="m-q">Suas conversas mudam alguma coisa?</span></div>
+        <p style="margin-top:10px; font-size:.92rem;">Transformação: conversas que geram acordo, não desgaste.</p>
+      </div>
+      <div class="module reveal">
+        <span class="m-num">05</span>
+        <div class="m-head"><h3>Desenvolvimento</h3><span class="m-q">Seu time cresce, ou só entrega?</span></div>
+        <p style="margin-top:10px; font-size:.92rem;">Transformação: uma equipe que anda com as próprias pernas.</p>
+      </div>
+      <div class="module reveal">
+        <span class="m-num">06</span>
+        <div class="m-head"><h3>Sustentabilidade</h3><span class="m-q">Esse ritmo se sustenta daqui a um ano?</span></div>
+        <p style="margin-top:10px; font-size:.92rem;">Transformação: performance que se sustenta — não que se esgota.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 9. DIFERENCIAL ===================== -->
+  <!-- ===================== 7. DIFERENCIAL ===================== -->
   <section class="on-ivory" aria-labelledby="diferencial-title">
     <div class="container-narrow" style="text-align:center">
       <p class="eyebrow">Por que AlmaLÍDER®</p>
-      <h2 id="diferencial-title" class="section-title center reveal">Não é apenas conteúdo. É consciência, método e aplicação.</h2>
+      <h2 id="diferencial-title" class="section-title center reveal">Não é coaching. Não é curso. É propriedade intelectual aplicada.</h2>
+      <p class="section-lede center reveal">A AlmaLÍDER® combina ciência do comportamento, experiência real de liderança, desenvolvimento humano e orientação a resultado em uma única metodologia — não em técnicas soltas emprestadas de lugares diferentes.</p>
     </div>
     <div class="compare-grid" style="margin-top:var(--space-m)">
       <div class="compare-card reveal">
         <h3>Mentoria executiva tradicional</h3>
-        <p>Pode ser excessivamente focada em números e estratégia, com pouco espaço para a dimensão humana da liderança.</p>
+        <p>Costuma focar em números e estratégia, com pouco espaço para a dimensão humana da liderança.</p>
       </div>
       <div class="compare-card hl reveal">
         <h3>AlmaLÍDER®</h3>
-        <p>Integra resultado, consciência, desenvolvimento humano e aplicação real — em um método estruturado, não em conversas soltas.</p>
+        <p>Ciência, liderança real, desenvolvimento humano e resultado — integrados em um método proprietário, estruturado e protegido.</p>
       </div>
       <div class="compare-card reveal">
         <h3>Coaching genérico</h3>
-        <p>Pode ficar concentrado em motivação e sentimento, sem uma estrutura clara de aplicação prática no dia a dia da liderança.</p>
+        <p>Costuma ficar concentrado em motivação e sentimento, sem uma arquitetura própria por trás.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 11. MANIFESTO ===================== -->
-  <section class="manifesto" aria-labelledby="manifesto-title">
-    <div class="container manifesto-text">
-      <h2 id="manifesto-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Manifesto AlmaLÍDER</h2>
-      <p class="reveal">Acreditamos que resultados importam. Mas acreditamos que o caminho usado para alcançá-los importa tanto quanto eles.</p>
-      <p class="reveal">Defendemos organizações que crescem sem perder o cuidado com as pessoas. Equipes que performam sem adoecer. Líderes que desenvolvem antes de controlar.</p>
-      <p class="reveal">Pessoas que compreendem que autoridade vem do cargo, mas confiança é conquistada todos os dias.</p>
-      <p class="final reveal">Performance e cuidado com as pessoas não competem.</p>
-    </div>
-  </section>
-
-  <!-- ===================== 12. PROVA SOCIAL ===================== -->
-  <section class="on-ivory" aria-labelledby="prova-title">
+  <!-- ===================== 8. HISTÓRIAS ===================== -->
+  <section class="on-ivory" id="historias" aria-labelledby="prova-title">
     <div class="container-narrow" style="text-align:center">
-      <p class="eyebrow">O que dizem os mentorados</p>
-      <h2 id="prova-title" class="section-title center reveal">Histórias reais de quem viveu a mudança.</h2>
+      <p class="eyebrow">Histórias de quem decidiu liderar diferente</p>
+      <h2 id="prova-title" class="section-title center reveal">Não pedimos para acreditar. Aqui está quem já viveu.</h2>
       <p class="section-lede center reveal">Relatos de mentorados, com autorização para uso de nome e cargo.</p>
     </div>
 
@@ -1027,49 +820,19 @@ Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo d
     </div>
   </section>
 
-  <!-- ===================== 13. FAQ ===================== -->
-  <section id="faq" aria-labelledby="faq-title">
-    <div class="container-narrow" style="text-align:center">
-      <p class="eyebrow">Dúvidas frequentes</p>
-      <h2 id="faq-title" class="section-title center reveal">Perguntas frequentes.</h2>
-    </div>
-    <div class="faq-list" style="margin-top:var(--space-m)">
-      <details class="faq-item reveal">
-        <summary>Para quem é a mentoria?</summary>
-        <p>Para gestores, coordenadores, gerentes, diretores e donos de negócio que já lideram ao menos uma pessoa e sentem a pressão por resultado no dia a dia — de qualquer setor.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Preciso já ocupar um cargo formal de liderança?</summary>
-        <p>Não. O critério é liderar pessoas na prática, com ou sem título formal de gestão.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Como os encontros funcionam?</summary>
-        <p>Sessões estruturadas por videoconferência, com diagnóstico inicial, ferramentas próprias, workbook de apoio, aplicação prática entre encontros e acompanhamento da evolução.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>A mentoria é individual ou em grupo?</summary>
-        <p>Existem formatos individuais e em grupo. O formato mais adequado para o seu momento é definido a partir do diagnóstico inicial.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Quais temas são trabalhados?</summary>
-        <p>A jornada percorre seis módulos — Despertar, Conexão, Direção, Comunicação, Desenvolvimento e Sustentabilidade — descritos na seção <a href="#jornada">Jornada</a> desta página.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>A mentoria substitui terapia?</summary>
-        <p>Não. A AlmaLÍDER trabalha desenvolvimento de liderança e gestão de pessoas — não substitui acompanhamento clínico ou psicológico, e respeita esse limite sempre que o tema exigir apoio especializado.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Como sei se este é o momento certo?</summary>
-        <p>Se você reconheceu alguns dos sinais descritos no início desta página — centralização, dificuldade em delegar, conversas adiadas, exaustão — provavelmente é. O diagnóstico inicial confirma com mais precisão.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Como inicio uma conversa com a AlmaLÍDER®?</summary>
-        <p>Pelo formulário desta página, na seção <a href="#contato">Contato</a>. Você recebe uma resposta por e-mail em até 2 dias úteis, para entender seu contexto e avaliar se a jornada é adequada para você.</p>
-      </details>
+  <!-- ===================== 10. MANIFESTO ===================== -->
+  <section class="manifesto" aria-labelledby="manifesto-title">
+    <div class="container manifesto-text">
+      <h2 id="manifesto-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Manifesto AlmaLÍDER</h2>
+      <p class="reveal">Acreditamos que resultados importam. Mas acreditamos que o caminho usado para alcançá-los importa tanto quanto eles.</p>
+      <p class="reveal">Defendemos organizações que crescem sem perder o cuidado com as pessoas. Equipes que performam sem adoecer. Líderes que desenvolvem antes de controlar.</p>
+      <p class="reveal">Pessoas que compreendem que autoridade vem do cargo, mas confiança é conquistada todos os dias.</p>
+      <p class="final reveal">Performance e cuidado com as pessoas não competem.</p>
     </div>
   </section>
 
-  <!-- ===================== 14. CTA FINAL / FORMULÁRIO ===================== -->
+
+  <!-- ===================== 11. CTA FINAL / FORMULÁRIO ===================== -->
   <section class="cta-final" id="contato" aria-labelledby="cta-final-title">
     <div class="container cta-final-grid">
       <div>
@@ -1137,7 +900,7 @@ Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo d
 
 </main>
 
-<!-- ===================== 15. RODAPÉ ===================== -->
+<!-- ===================== RODAPÉ ===================== -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -1151,9 +914,10 @@ Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo d
       <div>
         <h5>Institucional</h5>
         <ul>
-          <li><a href="#sobre">Sobre a AlmaLÍDER®</a></li>
-          <li><a href="#jornada">Método</a></li>
-          <li><a href="#faq">Perguntas frequentes</a></li>
+          <li><a href="#metodo">O Método</a></li>
+          <li><a href="#ferramentas">Ferramentas</a></li>
+          <li><a href="#jornada">Jornada</a></li>
+          <li><a href="#historias">Histórias</a></li>
           <li><a href="politica-privacidade.html">Política de privacidade</a></li>
           <li><a href="termos-uso.html">Termos de uso</a></li>
         </ul>
@@ -1202,12 +966,6 @@ Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo d
   }
   document.querySelectorAll('[data-evt]').forEach(function(el){
     el.addEventListener('click', function(){ trackEvent(el.getAttribute('data-evt')); });
-  });
-  document.querySelectorAll('details.module').forEach(function(d){
-    d.addEventListener('toggle', function(){ if(d.open) trackEvent('module_view', { module: d.querySelector('h3') ? d.querySelector('h3').textContent : '' }); });
-  });
-  document.querySelectorAll('details.faq-item').forEach(function(d){
-    d.addEventListener('toggle', function(){ if(d.open) trackEvent('faq_open', { question: d.querySelector('summary') ? d.querySelector('summary').textContent : '' }); });
   });
 
   // Profundidade de rolagem (25/50/75/100%)
