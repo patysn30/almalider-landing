@@ -250,7 +250,7 @@ src="https://www.facebook.com/tr?id=1360930178874671&ev=PageView&noscript=1"
   .hero-visual svg{ width:100%; max-width:420px; height:auto; position:relative; z-index:1; }
   .hero-seal{
     width:100%; max-width:340px; height:auto; position:relative; z-index:1;
-    filter:drop-shadow(0 25px 60px rgba(214,168,75,0.25));
+    border-radius:50%;
   }
 
   /* ============ DORES ============ */
@@ -398,6 +398,36 @@ src="https://www.facebook.com/tr?id=1360930178874671&ev=PageView&noscript=1"
   .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
   .reveal.is-visible{ opacity:1; transform:none; }
 
+  /* ============ MOVIMENTO DO SELO ESTÁTICO (logo-almalider.png) ============
+   * Usado nas instâncias pequenas do selo (header, emblema, rodapé), onde
+   * o vídeo de reveal não cabe: entrada suave ao carregar + brilho dourado
+   * recorrente, discreto o bastante para repetir sem cansar. O brilho usa
+   * a própria arte como máscara (mask-image), então fica confinado ao
+   * desenho do selo. O hero usa o vídeo completo (assets/selo-reveal.mp4).
+   */
+  .brand-mark-wrap{ position:relative; display:inline-block; line-height:0; animation:brand-reveal .75s cubic-bezier(.22,1,.36,1) both; }
+  .brand-mark-wrap::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(115deg, transparent 42%, rgba(255,255,255,.9) 50%, transparent 58%);
+    background-size:260% 260%; background-position:-40% -40%;
+    -webkit-mask-image:url(assets/logo-almalider.png); mask-image:url(assets/logo-almalider.png);
+    -webkit-mask-size:contain; mask-size:contain;
+    -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+    -webkit-mask-position:center; mask-position:center;
+    mix-blend-mode:plus-lighter; opacity:0; pointer-events:none;
+    animation:brand-shine 6s ease-in-out .9s infinite;
+  }
+  @keyframes brand-reveal{
+    from{ opacity:0; transform:scale(.8) translateY(8px); }
+    60%{ opacity:1; transform:scale(1.05) translateY(0); }
+    to{ opacity:1; transform:scale(1) translateY(0); }
+  }
+  @keyframes brand-shine{
+    0%, 62%{ background-position:-40% -40%; opacity:0; }
+    70%{ opacity:.85; }
+    86%, 100%{ background-position:140% 140%; opacity:0; }
+  }
+
   /* ============ RESPONSIVE ============ */
   @media (max-width:960px){
     .hero-grid{ grid-template-columns:1fr; }
@@ -425,7 +455,9 @@ src="https://www.facebook.com/tr?id=1360930178874671&ev=PageView&noscript=1"
 <header class="site-header">
   <div class="container nav-row">
     <a href="#top" class="brand" aria-label="AlmaLÍDER Mentoria — início">
-      <img class="brand-mark" src="assets/logo-almalider.png" alt="Selo AlmaLÍDER Mentoria — árvore com raízes em dourado sobre fundo azul-marinho" width="44" height="44" onerror="this.replaceWith(document.getElementById('brand-mark-fallback').content.cloneNode(true))">
+      <span class="brand-mark-wrap">
+        <img class="brand-mark" src="assets/logo-almalider.png" alt="Selo AlmaLÍDER Mentoria — árvore com raízes em dourado sobre fundo azul-marinho" width="44" height="44" onerror="this.parentElement.replaceWith(document.getElementById('brand-mark-fallback').content.cloneNode(true))">
+      </span>
       <span>
         <span class="brand-word">alma<b>LÍDER</b></span>
         <span class="brand-tag">LIDERANÇA CONSCIENTE</span>
@@ -475,7 +507,10 @@ src="https://www.facebook.com/tr?id=1360930178874671&ev=PageView&noscript=1"
         <p class="hero-credential">Mais de 13 anos liderando times — na prática, não na teoria.</p>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <img src="assets/logo-almalider.png" alt="" width="420" height="420" class="hero-seal" onerror="this.replaceWith(document.getElementById('hero-seal-fallback').content.cloneNode(true))">
+        <video class="hero-seal" width="1000" height="1126" autoplay muted loop playsinline preload="auto" poster="assets/logo-almalider.png" onerror="this.replaceWith(document.getElementById('hero-seal-fallback').content.cloneNode(true))">
+          <source src="assets/selo-reveal.webm" type="video/webm">
+          <source src="assets/selo-reveal.mp4" type="video/mp4">
+        </video>
         <template id="hero-seal-fallback">
           <svg viewBox="0 0 400 460" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="200" cy="230" r="150" stroke="#D6A84B" stroke-opacity="0.25" stroke-width="1"/>
@@ -538,7 +573,9 @@ src="https://www.facebook.com/tr?id=1360930178874671&ev=PageView&noscript=1"
     </div>
 
     <div class="alma-emblem reveal" aria-hidden="true">
-      <img src="assets/logo-almalider.png" alt="" width="120" height="120" style="width:120px; height:120px; border-radius:50%; object-fit:cover;" onerror="this.replaceWith(document.getElementById('alma-emblem-fallback').content.cloneNode(true))">
+      <span class="brand-mark-wrap" style="border-radius:50%;">
+        <img src="assets/logo-almalider.png" alt="" width="120" height="120" style="width:120px; height:120px; border-radius:50%; object-fit:cover;" onerror="this.parentElement.replaceWith(document.getElementById('alma-emblem-fallback').content.cloneNode(true))">
+      </span>
       <template id="alma-emblem-fallback">
         <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" width="120" height="120">
           <circle cx="60" cy="60" r="56" stroke="#D6A84B" stroke-width="1.2" opacity="0.5"/>
@@ -924,7 +961,9 @@ Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo d
     <div class="footer-grid">
       <div class="footer-brand">
         <div style="display:flex; align-items:center; gap:12px;">
-          <img src="assets/logo-almalider.png" alt="Selo AlmaLÍDER Mentoria" width="40" height="40" style="border-radius:50%; object-fit:cover; flex:none;" onerror="this.remove()">
+          <span class="brand-mark-wrap" style="flex:none;">
+            <img src="assets/logo-almalider.png" alt="Selo AlmaLÍDER Mentoria" width="40" height="40" style="border-radius:50%; object-fit:cover;" onerror="this.parentElement.remove()">
+          </span>
           <span class="brand-word">alma<b>LÍDER</b></span>
         </div>
         <p>Mentoria executiva e metodologia proprietária de Liderança Consciente. Resultados sustentáveis por meio das pessoas — nunca às custas delas.</p>
