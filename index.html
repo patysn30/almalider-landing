@@ -397,12 +397,20 @@ src="https://www.facebook.com/tr?id=1360930178874671&ev=PageView&noscript=1"
 
   /* ============ BACK TO TOP ============ */
   .back-to-top{
-    position:fixed; right:22px; bottom:22px; width:46px; height:46px; border-radius:50%; background:var(--navy-deep);
+    position:fixed; right:22px; bottom:88px; width:46px; height:46px; border-radius:50%; background:var(--navy-deep);
     color:var(--gold-light); display:flex; align-items:center; justify-content:center; border:1px solid rgba(214,168,75,0.4);
     opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; z-index:90; cursor:pointer;
   }
   .back-to-top.show{ opacity:1; pointer-events:auto; }
   .back-to-top:hover{ transform:translateY(-3px); }
+
+  /* ============ WHATSAPP FLUTUANTE ============ */
+  .whatsapp-float{
+    position:fixed; right:22px; bottom:22px; width:56px; height:56px; border-radius:50%; background:#25D366;
+    color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px -6px rgba(13,39,71,0.45);
+    z-index:95; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .whatsapp-float:hover{ transform:translateY(-3px); box-shadow:0 10px 24px -6px rgba(13,39,71,0.5); }
 
   /* ============ REVEAL ============ */
   .reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
@@ -960,7 +968,7 @@ Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo d
           </div>
 
           <button type="submit" class="btn btn-gold btn-block" id="f-submit" data-evt="form_submit">Quero iniciar uma conversa</button>
-          <p class="form-note">Responderemos por e-mail em até 2 dias úteis. Não utilizamos WhatsApp como canal de contato.</p>
+          <p class="form-note">Responderemos por e-mail em até 2 dias úteis. Prefere falar agora? Use o WhatsApp no canto da tela.</p>
           <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -1008,6 +1016,10 @@ Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo d
             <svg class="footer-contact-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fbGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4A90F4"/><stop offset="100%" stop-color="#1359C3"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#fbGrad)"/><path d="M23.2 13.8h-2.5c-.9 0-1.4.6-1.4 1.6v2.4h3.9l-.5 3.6h-3.4V29h-3.7v-7.6h-2.7v-3.6h2.7v-2.9c0-2.7 1.7-4.6 4.4-4.7h3.2v3.6z" fill="#fff"/></svg>
             somosalmalider
           </a></li>
+          <li><a href="https://wa.me/5515997071221?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20minha%20lideran%C3%A7a." target="_blank" rel="noopener" data-evt="whatsapp_click_footer">
+            <svg class="footer-contact-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#25D366"/><path d="M20.004 10.5c-5.25 0-9.5 4.25-9.5 9.5 0 1.68.44 3.26 1.2 4.63l-1.2 4.37 4.48-1.17a9.46 9.46 0 0 0 4.98 1.42h.02c5.25 0 9.5-4.25 9.5-9.5s-4.24-9.25-9.48-9.25Zm0 17.35h-.02a7.85 7.85 0 0 1-4-1.1l-.29-.17-3 .78.8-2.92-.19-.3a7.85 7.85 0 1 1 14.65-4.06 7.85 7.85 0 0 1-7.95 7.77Zm4.31-5.88c-.24-.12-1.4-.69-1.62-.77-.22-.08-.38-.12-.54.12-.16.24-.62.77-.76.92-.14.16-.28.17-.52.06-.24-.12-1-.37-1.9-1.17-.7-.62-1.18-1.39-1.32-1.63-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.29-.74-1.77-.19-.46-.39-.4-.54-.41-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.01 0 1.19.86 2.33.98 2.49.12.16 1.68 2.56 4.06 3.59.57.24 1.01.39 1.36.5.57.18 1.09.16 1.5.09.46-.07 1.4-.57 1.6-1.12.2-.55.2-1.03.14-1.13-.06-.1-.22-.16-.46-.28Z" fill="#fff"/></svg>
+            Fale com a gente
+          </a></li>
         </ul>
       </div>
     </div>
@@ -1020,6 +1032,10 @@ Talvez o maior sinal de confiança seja esse. Quando as pessoas não têm medo d
     </div>
   </div>
 </footer>
+
+<a class="whatsapp-float" href="https://wa.me/5515997071221?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20minha%20lideran%C3%A7a." target="_blank" rel="noopener" aria-label="Falar no WhatsApp" data-evt="whatsapp_click_floating">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.373 4 15c0 2.31.66 4.47 1.8 6.3L4 29l7.86-1.76A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15S22.63 3 16.004 3Zm0 21.7a9.6 9.6 0 0 1-4.9-1.35l-.35-.2-4.66 1.04 1-4.55-.23-.37A9.6 9.6 0 1 1 16.004 24.7Zm5.28-7.2c-.29-.14-1.7-.84-1.96-.93-.26-.1-.46-.14-.65.14-.19.29-.75.93-.92 1.12-.17.19-.34.21-.63.07-.29-.14-1.2-.44-2.29-1.41-.85-.75-1.42-1.68-1.59-1.97-.17-.29-.02-.44.13-.58.13-.13.29-.34.43-.51.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.65-1.56-.89-2.14-.23-.56-.47-.48-.65-.49-.17-.01-.36-.01-.55-.01-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43 0 1.43 1.02 2.82 1.17 3.01.14.19 2.02 3.08 4.9 4.32.68.29 1.22.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33Z"/></svg>
+</a>
 
 <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo" type="button">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
